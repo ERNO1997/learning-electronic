@@ -1,0 +1,9 @@
+{
+    // ESP32 (Xtensa) cross-compiler: stop IntelliSense from using host macOS
+    // defaults, which define __APPLE__ and make esp_attr.h try to include
+    // <mach-o/getsect.h>. Only affects the editor, not the PlatformIO build.
+    "C_Cpp.default.intelliSenseMode": "gcc-x86",
+    "C_Cpp.default.forcedInclude": [
+        "${workspaceFolder}/.vscode/intellisense_fix.h"
+    ]
+}

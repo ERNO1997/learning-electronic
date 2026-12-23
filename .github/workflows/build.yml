@@ -1,0 +1,38 @@
+# Compila todos los programas (un entorno de platformio.ini por sketch)
+# y comprueba que el código que muestra la web está al día.
+name: Compilar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: El código de docs/ coincide con sketches/ y src/
+        run: node docs/tools/embed-sketches.mjs --check
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+            ~/.platformio/packages
+            ~/.platformio/platforms
+          key: pio-${{ hashFiles('platformio.ini') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade platformio
+      - name: Compilar todos los entornos
+        run: pio run $(grep -o '^\[env:[a-z0-9_]*' platformio.ini | sed 's/\[env:/-e /')

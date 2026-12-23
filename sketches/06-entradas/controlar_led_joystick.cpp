@@ -1,0 +1,29 @@
+#include <Arduino.h>
+
+const int BTN = 32, VRx = 34, VRy = 35, LED = 23;
+int lastBtnState = HIGH, bright = 50;
+bool ledOn = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(BTN, INPUT_PULLUP);
+}
+
+void loop() {
+  int btnState = digitalRead(BTN);
+  if (lastBtnState == HIGH && btnState == LOW) ledOn = !ledOn;
+  lastBtnState = btnState;
+
+
+  if (ledOn) {
+    int d = 2000 - analogRead(VRy);
+    if (abs(d) > 600) {
+      d += (d > 0) ? -600 : 600;
+      bright = constrain(bright + d / 1400.0, 0.0, 100.0);
+    }
+    analogWrite(LED, round(255 * pow(bright / 100.0, 2.2)));
+  } else {
+    analogWrite(LED, 0);
+  }
+  delay(20);
+}
