@@ -1,3 +1,13 @@
+/*
+ * LED con clic y doble clic
+ *
+ * Un clic enciende o apaga el LED. Un doble clic (dos pulsaciones en menos de
+ * 400 ms) lo pone a parpadear cada 300 ms.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e led_clic_y_doble_clic -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int BTN = 18, LED = 23;

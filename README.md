@@ -17,8 +17,8 @@ Para publicarlo con GitHub Pages: *Settings → Pages → Deploy from a branch*,
 Hace falta [PlatformIO](https://platformio.org/) (la extensión de VS Code o la línea de comandos). Cada programa tiene su propio entorno en `platformio.ini`, así que no hay que copiar nada:
 
 ```sh
-pio run -t upload -t monitor                     # src/main.cpp (el entorno por defecto)
-pio run -e cadena_de_leds -t upload -t monitor   # un programa de sketches/
+pio run -t upload -t monitor                        # src/main.cpp (el entorno por defecto)
+pio run -e leds_ida_y_vuelta -t upload -t monitor   # un programa de sketches/
 ```
 
 En VS Code puedes elegir el entorno en la barra de estado de PlatformIO.
@@ -28,22 +28,22 @@ En VS Code puedes elegir el entorno en la barra de estado de PlatformIO.
 | Programa | Entorno (`-e`) | Lecciones |
 |---|---|---|
 | **2 · Tu primer código** | | |
-| [Cadena de LEDs](sketches/02-primer-codigo/cadena_de_leds.cpp) | `cadena_de_leds` | 10 |
-| [Interruptor con doble clic](sketches/02-primer-codigo/interruptor_doble_clic.cpp) | `interruptor_doble_clic` | 11, 10 |
+| [LEDs de ida y vuelta](sketches/02-primer-codigo/leds_ida_y_vuelta.cpp) | `leds_ida_y_vuelta` | 10 |
+| [LED con clic y doble clic](sketches/02-primer-codigo/led_clic_y_doble_clic.cpp) | `led_clic_y_doble_clic` | 11, 10 |
 | [Juego de reflejos](sketches/02-primer-codigo/juego_de_reflejos.cpp) | `juego_de_reflejos` | 11 |
-| [Cambio automático de color RGB](sketches/02-primer-codigo/cambio_automatico_rgb.cpp) | `cambio_automatico_rgb` | 12, 11 |
+| [Ciclo de colores RGB](sketches/02-primer-codigo/ciclo_de_colores_rgb.cpp) | `ciclo_de_colores_rgb` | 12, 11 |
 | **3 · Sensores** | | |
-| [Cumpleaños feliz](sketches/03-sensores/cumpleanos_feliz.cpp) | `cumpleanos_feliz` | 14 |
+| [Melodía con el zumbador](sketches/03-sensores/melodia_con_zumbador.cpp) | `melodia_con_zumbador` | 14 |
 | **4 · Pantallas y buses** | | |
-| [Contador de 4 dígitos](sketches/04-pantallas-y-buses/contador_4_digitos.cpp) | `contador_4_digitos` | 18, 13 |
-| [Mover un punto por la OLED](sketches/04-pantallas-y-buses/mover_punto_joystick.cpp) | `mover_punto_joystick` | 19, 25 |
-| [Juego de bola y barra](sketches/04-pantallas-y-buses/juego_bola_barra.cpp) | `juego_bola_barra` | 19, 13 |
-| [Nivel de burbuja](sketches/04-pantallas-y-buses/burbuja.cpp) | `burbuja` | 20, 19 |
+| [Contador en el display de 4 dígitos](sketches/04-pantallas-y-buses/contador_display_4_digitos.cpp) | `contador_display_4_digitos` | 18, 13 |
+| [Punto en la OLED con el joystick](sketches/04-pantallas-y-buses/punto_oled_con_joystick.cpp) | `punto_oled_con_joystick` | 19, 25 |
+| [Juego de pelota y pala](sketches/04-pantallas-y-buses/juego_pelota_y_pala.cpp) | `juego_pelota_y_pala` | 19, 13 |
+| [Nivel de burbuja](sketches/04-pantallas-y-buses/nivel_de_burbuja.cpp) | `nivel_de_burbuja` | 20, 19 |
 | **5 · Mover cosas** | | |
-| [Ventilador de 3 velocidades](sketches/05-mover-cosas/ventilador.cpp) | `ventilador` | 22, 11 |
-| [Servo con el joystick](sketches/05-mover-cosas/servo_joystick.cpp) | `servo_joystick` | 23, 25 |
+| [Ventilador de 3 velocidades](sketches/05-mover-cosas/ventilador_3_velocidades.cpp) | `ventilador_3_velocidades` | 22, 11 |
+| [Servo con el joystick](sketches/05-mover-cosas/servo_con_joystick.cpp) | `servo_con_joystick` | 23, 25 |
 | **6 · Entradas y radio** | | |
-| [Brillo del LED con el joystick](sketches/06-entradas/controlar_led_joystick.cpp) | `controlar_led_joystick` | 25, 12 |
+| [Brillo del LED con el joystick](sketches/06-entradas/brillo_led_con_joystick.cpp) | `brillo_led_con_joystick` | 25, 12 |
 | **Ahora** | | |
 | [Teclado de control](src/main.cpp) | `main` | 25, 18, 14, 23 |
 

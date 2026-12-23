@@ -1,3 +1,14 @@
+/*
+ * Juego de reflejos
+ *
+ * El LED se enciende tras una espera aleatoria de 2 a 5 s. Pulsa lo antes
+ * posible: el monitor serie muestra tu tiempo en ms, o "Trampa" si pulsas
+ * antes.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e juego_de_reflejos -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int BTN = 18, LED = 23;

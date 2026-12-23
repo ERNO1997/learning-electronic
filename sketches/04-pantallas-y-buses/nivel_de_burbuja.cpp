@@ -1,3 +1,14 @@
+/*
+ * Nivel de burbuja
+ *
+ * Un nivel de albañil en la OLED. Al arrancar calibra el GY-6500 con 200
+ * lecturas; luego calcula la inclinación con atan2, la suaviza con un filtro
+ * (0,9 · anterior + 0,1 · nueva) y dibuja la burbuja.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e nivel_de_burbuja -t upload -t monitor
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>

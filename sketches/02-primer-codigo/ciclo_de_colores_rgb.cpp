@@ -1,3 +1,13 @@
+/*
+ * Ciclo de colores RGB
+ *
+ * El botón activa o para el cambio automático de color cada 2 s: rojo, verde,
+ * azul, amarillo y blanco. El LED RGB es de cátodo común (255 = encendido).
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e ciclo_de_colores_rgb -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int LED = 23, BTN = 22, R = 27, G = 26, B = 25;

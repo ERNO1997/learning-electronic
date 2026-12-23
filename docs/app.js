@@ -426,7 +426,10 @@ function route(id){
   const { L, goTo, esc } = api;
   let el = id && document.getElementById(id);
   if (el && el.id == 'piezas') el = document.getElementById('kit');
-  if (!el || !el.closest('[data-view]')) el = document.getElementById('inicio');
+  if (!el || !el.closest('[data-view]')) {        /* sin #, o un enlace viejo que ya no existe: a Inicio */
+    if (id) history.replaceState(null, '', '#inicio');
+    el = document.getElementById('inicio'); id = 'inicio';
+  }
   const box = el.closest('[data-view]'), key = box.dataset.view;
   document.querySelectorAll('[data-view]').forEach(v => v.classList.toggle('v-on', v.dataset.view == key));
   document.querySelectorAll('.pager,.crumb').forEach(x => x.remove());

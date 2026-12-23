@@ -1,3 +1,13 @@
+/*
+ * LEDs de ida y vuelta
+ *
+ * Cinco LEDs en fila. Se enciende uno cada vez, de un extremo al otro y
+ * vuelta, cada 500 ms.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e leds_ida_y_vuelta -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int LEDS[] = {18, 19, 21, 22, 23};

@@ -1,3 +1,13 @@
+/*
+ * Ventilador de 3 velocidades
+ *
+ * Cada pulsación pasa a la siguiente velocidad: parado, lento (180), medio
+ * (218) y rápido (255). Tres LEDs indican la velocidad.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e ventilador_3_velocidades -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int EN = 25, IN1 = 26, IN2 = 27, BTN = 4;

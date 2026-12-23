@@ -1,3 +1,14 @@
+/*
+ * Brillo del LED con el joystick
+ *
+ * Un clic en la palanca enciende o apaga el LED. Empujar el eje Y sube o baja
+ * el brillo de 0 a 100 %, con corrección gamma 2.2 para que el cambio se vea
+ * uniforme. Zona muerta de 600 alrededor del centro.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e brillo_led_con_joystick -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int BTN = 32, VRx = 34, VRy = 35, LED = 23;

@@ -1,3 +1,13 @@
+/*
+ * Contador en el display de 4 dígitos
+ *
+ * Cuenta de 0 a 9999 en el display de 4 dígitos con multiplexado. El
+ * potenciómetro elige la velocidad de cuenta, de 10 a 1000 ms.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e contador_display_4_digitos -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int DATA = 23, LATCH = 18, CLOCK = 19, POT = 13;

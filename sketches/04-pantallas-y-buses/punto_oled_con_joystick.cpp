@@ -1,3 +1,13 @@
+/*
+ * Punto en la OLED con el joystick
+ *
+ * El joystick mueve un punto por la pantalla OLED de 128 × 64. Zona muerta de
+ * 300.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e punto_oled_con_joystick -t upload -t monitor
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>

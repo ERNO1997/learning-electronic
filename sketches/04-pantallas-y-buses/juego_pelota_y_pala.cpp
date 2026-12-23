@@ -1,3 +1,13 @@
+/*
+ * Juego de pelota y pala
+ *
+ * Una pelota rebota por la OLED. El potenciómetro mueve la barra. Lleva la
+ * puntuación y muestra GAME OVER si la pelota se escapa.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e juego_pelota_y_pala -t upload -t monitor
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>

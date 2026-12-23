@@ -1,3 +1,13 @@
+/*
+ * Melodía con el zumbador
+ *
+ * Toca las 12 primeras notas de "Cumpleaños feliz" una vez, al arrancar, con
+ * tone().
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e melodia_con_zumbador -t upload -t monitor
+ */
+
 #include <Arduino.h>
 
 const int BUZ = 19;

@@ -1,3 +1,13 @@
+/*
+ * Servo con el joystick
+ *
+ * El eje X del joystick mueve el servo de 180° a 0°. Con zona muerta de 600,
+ * en reposo se queda en el centro.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -e servo_con_joystick -t upload -t monitor
+ */
+
 #include <Arduino.h>
 #include <ESP32Servo.h>
 

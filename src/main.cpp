@@ -1,3 +1,14 @@
+/*
+ * Teclado de control
+ *
+ * El proyecto que compila ahora mismo. Cada tecla hace algo: 1 enciende el LED
+ * rojo 1 s, 2 el verde 1 s, 3 suena el zumbador 1 s, 4 muestra 8888 en el
+ * display y 5 muestra 1111.
+ *
+ * Montaje y explicación: docs/index.html → Mis proyectos
+ * Subirlo: pio run -t upload -t monitor
+ */
+
 #include <Arduino.h>
 #include <Keypad.h>
 #include <ESP32Servo.h>
