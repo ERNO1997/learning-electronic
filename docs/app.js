@@ -22,7 +22,7 @@ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const strip = s => String(s).replace(/<[^>]*>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
 
 let api, lessonT = n => '', highlight = () => {}, routed = () => {};
-const ICO = { inicio: '⌂', como: '?', chuleta: '{}', pines: '⌁', esquemas: '⏚', kit: '▣', librerias: '≡', problemas: '!', despues: '→', proyectos: '▤', 'prj-pines': '⌗' };
+const ICO = { inicio: '⌂', como: '?', chuleta: '{}', pines: '⌁', esquemas: '⏚', kit: '▣', librerias: '≡', problemas: '!', despues: '→', ideas: '✦', proyectos: '▤', 'prj-pines': '⌗' };
 const CH = () => window.CHULETA || [];
 const PZ = () => window.PIEZAS || [];
 const kitRow = pz => [pz.n, pz.d || '', pz.l || ''];
@@ -200,7 +200,7 @@ function buildSidebar(){
   const { esc, L, MODS } = api;
   const nav = document.getElementById('sbNav');
   const refs = [...document.querySelectorAll('details.refd[id]')].map(d => [d.id, d.querySelector('summary h2').textContent]);
-  const short = { chuleta: 'Código', pines: 'Pines del ESP32', esquemas: 'Esquemas y símbolos', kit: 'Tu kit', librerias: 'Librerías', problemas: 'Cuando algo falla', despues: 'Siguiente nivel' };
+  const short = { chuleta: 'Código', pines: 'Pines del ESP32', esquemas: 'Esquemas y símbolos', kit: 'Tu kit', librerias: 'Librerías', problemas: 'Cuando algo falla', despues: 'Siguiente nivel', ideas: 'Ideas futuras' };
   const refT = Object.fromEntries(refs);
   const link = (id, t, ico) => `<a href="#${id}"><span class="n">${ico}</span><span>${esc(t)}</span></a>`;
   const grp = ids => ids.filter(id => refT[id]).map(id => link(id, short[id] || refT[id], ICO[id] || '•')).join('');
@@ -212,7 +212,7 @@ function buildSidebar(){
     <details data-mod="proyectos"><summary><a href="#proyectos">Todos los proyectos</a><span class="sb-cnt">${P().length}</span></summary><div class="sub">${
       P().map((p, i) => `<a href="#pr-${p.id}"><span class="n">${i + 1}</span><span>${esc(p.t)}</span></a>`).join('')}<a href="#prj-pines"><span class="n">⌗</span><span>Pines que usan</span></a></div></details>
     <div class="sb-h">Chuletas</div>${grp(['chuleta', 'pines', 'esquemas'])}
-    <div class="sb-h">Referencia</div>${grp(['kit', 'librerias', 'problemas', 'despues'])}`;
+    <div class="sb-h">Referencia</div>${grp(['kit', 'librerias', 'problemas', 'despues', 'ideas'])}`;
   nav.querySelectorAll('a[href^="#"]').forEach(a => a.insertAdjacentHTML('beforeend', '<span class="sb-nt" data-nt title="Abrir en una pestaña nueva (o Ctrl/⌘ + clic)" aria-hidden="true">+</span>'));
 
   const sb = document.getElementById('sb');

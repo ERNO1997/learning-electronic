@@ -470,6 +470,114 @@ details>div p{margin:0 0 8px}
  <p style="color:var(--mut);margin-top:22px;font-size:15px">Las casillas "Hecha" guardan tu progreso en este navegador.</p>
 </details></div></section>
 
+<section class="band ref"><div class="wrap"><details class="refd" id="ideas"><summary><h2>Ideas para el futuro</h2><span class="chev"></span></summary>
+ <p style="margin:12px 0 0">Proyectos que me apetece hacer más adelante, ordenados de más fácil a más difícil. Los precios son aproximados: compruébalos antes de comprar.</p>
+ <div class="scroll" style="margin-top:16px"><table class="stack">
+  <thead><tr><th>Orden</th><th>Proyecto</th><th>¿Hace falta comprar?</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td><span class="lvl f">Fácil</span>Coche de 2 ruedas: mi primer proyecto</td><td>Sí, un chasis de unos 10–15 €</td></tr>
+   <tr><td>2</td><td><span class="lvl f">Fácil</span>Reparar la tira LED del mueble (soldar)</td><td>Soldador y multímetro</td></tr>
+   <tr><td>3</td><td><span class="lvl f">Fácil</span>Guante con el GY-6500 que mueve servos por ESP-NOW</td><td>No (otro ESP32 si quieres dos placas)</td></tr>
+   <tr><td>4</td><td><span class="lvl m">Medio</span>Reparar los auriculares de cable (soldar)</td><td>Soldador; quizá una clavija de 1 €</td></tr>
+   <tr><td>5</td><td><span class="lvl m">Medio</span>Balancín PID de un eje: el primer paso hacia el dron</td><td>No</td></tr>
+   <tr><td>6</td><td><span class="lvl m">Medio</span>Pantalla de tinta para la nevera</td><td>Sí, unos 40–70 €</td></tr>
+   <tr><td>7</td><td><span class="lvl m">Medio</span>Micrófono con voz a texto en local</td><td>Sí, unos 5–10 €</td></tr>
+   <tr><td>8</td><td><span class="lvl m">Medio</span>Cámara y seguimiento de gestos</td><td>Sí, unos 10–20 €</td></tr>
+   <tr><td>9</td><td><span class="lvl r">Reto</span>Luces de casa con un interruptor inteligente</td><td>Sí, unos 15–20 €</td></tr>
+   <tr><td>10</td><td><span class="lvl r">Reto</span>Minidron controlado con el guante</td><td>Sí, un kit</td></tr>
+  </tbody></table></div>
+
+ <div class="how">
+  <div><b>El cerebro de la casa</b><p>Casi todas estas ideas encajan en un <strong>Home Assistant</strong> en el ordenador o en una Raspberry Pi. Con él, la pantalla, la voz, la luz y los gestos hablan entre sí, y cada proyecto suma al anterior.</p></div>
+  <div><b>Lo pesado, fuera del ESP32</b><p>El ESP32 es bueno midiendo, moviendo cosas y hablando por Wi-Fi, pero tiene poca memoria. La IA de voz o de imagen va en el ordenador: el ESP32 manda los datos y recibe la respuesta.</p></div>
+ </div>
+
+ <h3 style="margin-top:28px">Coche de 2 ruedas: mi primer proyecto</h3>
+ <p>Un cochecito con dos ruedas con motor y una rueda loca delante. Para girar, una rueda va más rápido que la otra, como un tanque. Junta casi todo lo de la parte 5 (mover cosas) y lo de la radio.</p>
+ <ul>
+  <li><b>Qué comprar:</b> un <b>chasis 2WD</b> (base, 2 motores amarillos tipo TT con sus ruedas y una rueda loca) y un portapilas de <b>4 pilas AA</b> o de 2 baterías 18650.</li>
+  <li><b>Del kit:</b> el ESP32, el <b>L293D</b> (tiene dos puentes H: uno para cada motor, en los dos sentidos), el módulo de alimentación, el ultrasónico, el receptor IR y el joystick.</li>
+  <li><b>Alimentación:</b> la pila de 9 V del kit se agota en minutos con dos motores; usa las AA o las 18650. Los motores <b>nunca</b> van directos a un pin, y su fuente comparte GND con el ESP32.</li>
+  <li><b>Mejora opcional:</b> el L293D pierde casi 2 V por el camino y se calienta. Un driver <b>TB6612FNG</b> (unos 3 €) es más eficiente y se conecta casi igual.</li>
+  <li><b>Formas de manejarlo, de menos a más:</b> con el mando IR del kit; con una página web en el móvil por Wi-Fi (parte 7); con el joystick en otro ESP32 por ESP-NOW; y después, con el guante.</li>
+  <li><b>Que piense solo:</b> el ultrasónico delante para que frene y gire al ver un obstáculo. Con dos sensores de línea (TCRT5000, muy baratos) puede seguir una línea negra pintada en el suelo.</li>
+  <li><b>Más adelante:</b> el robot de dos ruedas que se mantiene de pie solo (<i>autoequilibrado</i>) usa el mismo control PID que el balancín y el dron. Es la versión "reto" de este coche.</li>
+ </ul>
+
+ <h3 style="margin-top:28px">Reparaciones para aprender a soldar</h3>
+ <p>Cosas de casa que ya no funcionan: si sale mal, no pierdes nada. Para casi todas hace falta un <b>multímetro</b> para encontrar el fallo antes de soldar.</p>
+ <h4 style="margin-top:18px">Tira LED del mueble <span class="lvl f">Fácil</span></h4>
+ <p>Funciona a baja tensión (5, 12 o 24 V), así que no hay peligro, y los puntos de soldadura son grandes. Busca el fallo en este orden:</p>
+ <ol>
+  <li><b>El alimentador o la pila</b>, que es lo que más falla. Mide con el multímetro en continua lo que sale del cargador: si debe dar 12 V y da 0 V, la tira está bien y lo que hay que cambiar es el alimentador.</li>
+  <li><b>El interruptor del mueble</b> (sensor de puerta, de movimiento o regulador táctil). Prueba a puentearlo.</li>
+  <li><b>La soldadura del principio de la tira</b>, donde entra el cable: se despega o se parte. Resoldarla es la práctica perfecta.</li>
+  <li><b>Un tramo muerto.</b> La tira va en tramos separados por marcas de corte. Corta por la marca y suelda cables para saltarte el tramo roto.</li>
+ </ol>
+ <ul>
+  <li><b>Prueba rápida:</b> si es de 12 V, conéctala a la pila de 9 V del kit. Si se enciende flojita, la tira está bien y el fallo está antes.</li>
+  <li><b>No abras el alimentador</b> si se enchufa a la pared: sus condensadores guardan carga incluso desenchufado.</li>
+  <li><b>Después:</b> cambia el interruptor por el ESP32 con un MOSFET y contrólala desde el móvil.</li>
+ </ul>
+ <h4 style="margin-top:18px">Auriculares de cable <span class="lvl m">Medio</span></h4>
+ <p>Un lado no suena. Puede haberse roto el hilo en la zona del micrófono.</p>
+ <ul>
+  <li><b>Dónde suele romperse:</b> junto a la clavija, en la bifurcación en Y o en la cajita del micrófono. Pon música y dobla el cable poco a poco por cada zona: donde chisporrotee o vuelva el sonido, ahí está.</li>
+  <li><b>Con el multímetro:</b> en la clavija, la punta es el canal izquierdo, el primer anillo el derecho, y los otros dos son masa y micrófono. Entre la punta (o el anillo) y masa, cada lado debería marcar unos 16–32 Ω. Si el lado que no suena marca "abierto" (OL), el hilo está roto.</li>
+  <li><b>Si está en la cajita del micrófono:</b> suele abrirse a presión y dentro hay puntos de soldadura bastante cómodos. Es un buen primer arreglo.</li>
+  <li><b>La dificultad:</b> los hilos son finísimos y llevan un <b>barniz de color</b> que aísla. El estaño no se pega hasta que lo quitas, quemándolo con la punta caliente y una gota de estaño.</li>
+  <li><b>Si está en la clavija:</b> cámbiala por una de 3,5 mm de 4 contactos (TRRS), que cuesta alrededor de 1 €.</li>
+ </ul>
+ <div class="warn" style="margin:16px 0"><b>⚠ La aspiradora de mano, no:</b> el olor a quemado con ruido raro suele ser un motor que se muere. Basta con revisar el filtro, el depósito y que nada esté atascado. Si es de batería de litio, no la cargues ni la uses: puede incendiarse. Llévala a un punto limpio. Las celdas de litio no se sueldan con soldador.</div>
+ <p><b>Material para soldar:</b> soldador con temperatura regulable (por ejemplo un Pinecil o una estación barata), estaño fino de 0,6–0,8 mm con flux, flux aparte, malla desoldadora, una "tercera mano" o pinzas, y ventilación: el humo del flux no se respira.</p>
+
+ <h3 style="margin-top:28px">Pantalla de tinta en la nevera</h3>
+ <p>Una pantalla grande con imanes en la puerta de la nevera, con la lista de la compra, las comidas de la semana, el tiempo y otros datos útiles. La tinta electrónica conserva el dibujo sin gastar energía, así que puede ir a batería.</p>
+ <ul>
+  <li><b>Tamaño:</b> a partir de 7,5" (800×480) se lee bien desde lejos.</li>
+  <li><b>Placas todo en uno</b> (pantalla, ESP32 y carga de batería, sin cables): <b>LilyGO T5 4,7"</b> (ESP32-S3, escala de grises, la más barata) o <b>Inkplate 6/10</b> (pensadas para esto, más caras). Más barato pero con montaje: <b>Waveshare 7,5"</b> con su <b>e-Paper ESP32 Driver Board</b>.</li>
+  <li><b>Cómo funciona:</b> cada 30–60 minutos se despierta, se conecta al Wi-Fi, descarga los datos, redibuja y vuelve a dormir (<i>deep sleep</i>). Con una LiPo de unos 2000 mAh puede durar semanas o meses.</li>
+  <li><b>Datos:</b> una página web en el propio ESP32 para escribir la lista desde el móvil, o una lista de Todoist o una hoja de Google Sheets publicada. Las comidas, en un calendario de Google (enlace <code>.ics</code>). El tiempo, con Open-Meteo, que es gratis y no pide registro. La temperatura de casa, con el BME280. Google Keep no se deja leer fácilmente desde fuera.</li>
+  <li><b>Truco:</b> que el ordenador dibuje la imagen (con Python, por ejemplo) y el ESP32 solo la descargue y la muestre. Cambiar el diseño es mucho más fácil. Así funciona el proyecto abierto TRMNL.</li>
+  <li><b>Pegas:</b> tarda unos segundos en refrescarse y parpadea. No sirve para animaciones.</li>
+ </ul>
+
+ <h3 style="margin-top:28px">Micrófono con voz a texto en local</h3>
+ <ul>
+  <li><b>Micrófono:</b> un <b>INMP441</b> (I2S, digital). Los módulos analógicos tipo KY-038 casi solo detectan "hay ruido o no".</li>
+  <li><b>Para empezar:</b> nivel de sonido, encender algo con una palmada o barras de frecuencia (FFT) en la OLED.</li>
+  <li><b>En el propio ESP32</b> no cabe una transcripción completa. Con un <b>ESP32-S3</b> y ESP-SR se puede detectar una palabra de activación y una lista de órdenes fijas, pero sin comprobar si admite español: creo que solo inglés y chino.</li>
+  <li><b>Lo que funciona de verdad:</b> el ESP32 graba y manda el audio por Wi-Fi al ordenador, y allí <b>Whisper</b> (<code>whisper.cpp</code>) lo pasa a texto en español, sin nube.</li>
+  <li><b>Asistente completo:</b> el texto pasa a un modelo local con <b>Ollama</b>, que contesta con voz usando <b>Piper</b> y un altavoz con amplificador I2S <b>MAX98357A</b>. Home Assistant ya trae esto montado (<i>Assist</i>), con el ESP32 como "satélite" de voz mediante ESPHome.</li>
+ </ul>
+
+ <h3 style="margin-top:28px">Cámara y seguimiento de gestos</h3>
+ <ul>
+  <li><b>Placa:</b> tu ESP32 no tiene conector de cámara. Opciones: <b>ESP32-CAM</b> (barata) o <b>XIAO ESP32-S3 Sense</b>, que trae <b>cámara y micrófono</b> en la misma placa y sirve también para la idea anterior.</li>
+  <li><b>Gestos:</b> la cámara manda la imagen al ordenador y <b>MediaPipe Hands</b> (Python) encuentra 21 puntos de la mano en tiempo real. "Mano abierta", "puño" o "dedo arriba" se distinguen fácil, y el ordenador manda una orden de vuelta al ESP32.</li>
+  <li><b>En el propio ESP32-S3</b> solo caben cosas simples, como seguir un color o detectar si hay una persona.</li>
+  <li><b>Primeros proyectos:</b> ver la imagen en directo desde el móvil, o hacer una foto cuando el PIR detecta movimiento.</li>
+  <li><b>Sin cámara:</b> los sensores <b>APDS-9960</b> o <b>PAJ7620</b> (unos 3–5 €) reconocen gestos de deslizar la mano por delante.</li>
+ </ul>
+
+ <h3 style="margin-top:28px">Luces de casa con un interruptor inteligente</h3>
+ <div class="warn" style="margin:12px 0"><b>⚠ Tensión de red (110–230 V):</b> puede matar o provocar un incendio. Baja el <b>automático</b> (no basta con apagar el interruptor) y comprueba que no hay tensión con un detector sin contacto o con el multímetro antes de tocar nada. Si dudas, que lo haga un electricista.</div>
+ <ul>
+  <li><b>No uses el módulo de relé del kit</b> dentro de la caja de pared. No está pensado para ir cerrado ahí, se calienta y tendrías que alimentar el ESP32 desde la red.</li>
+  <li><b>Mejor:</b> un <b>Shelly 1 Mini</b> o un interruptor similar, que va detrás del interruptor de siempre (este sigue funcionando). Por dentro lleva un chip de Espressif y se puede programar con ESPHome. Comprueba la tensión de tu casa y que en la caja hay cable <b>neutro</b>: los modelos sin neutro existen, pero son más limitados.</li>
+  <li><b>Sin tocar la red:</b> un servo SG90 pegado junto al interruptor que lo empuja, o una bombilla con mando IR o Wi-Fi.</li>
+  <li><b>Lo bonito:</b> encender la luz desde el móvil, con la voz (micrófono) o con un gesto (cámara).</li>
+ </ul>
+
+ <h3 style="margin-top:28px">Minidron controlado con el guante</h3>
+ <ul>
+  <li><b>El guante ya se puede hacer:</b> el GY-6500 mide cómo inclinas la mano y el ESP32 lo manda por <b>ESP-NOW</b> a otro ESP32. Pruébalo primero moviendo servos o un cochecito.</li>
+  <li><b>Lo difícil del dron</b> es el <b>control PID</b>: corregir la posición cientos de veces por segundo. Además hacen falta motores <i>coreless</i>, MOSFETs, una batería LiPo (con sus propios riesgos) y un chasis ligero.</li>
+  <li><b>Paso intermedio, el balancín PID:</b> un listón que gira sobre un eje, con el motor con aspa en un extremo (controlado con el L293D) y el GY-6500 encima. El ESP32 ajusta la potencia del motor para mantener el listón horizontal. Es medio eje de un dron, sin riesgo de que salga volando, y se hace con piezas del kit.</li>
+  <li><b>El dron:</b> un kit <b>ESP-Drone</b> (el proyecto abierto de Espressif, con ESP32-S2 o S3), que trae el programa de vuelo hecho. Lo tuyo sería cambiar el mando del móvil por el guante.</li>
+ </ul>
+</details></div></section>
+
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
