@@ -199,3 +199,22 @@ body.routed [data-view]:not(.v-on){display:none!important}
 #piezas .code+.code{margin-top:12px}
 .tab.k-kit i{background:color-mix(in srgb,var(--cu) 18%,transparent);color:var(--cu2)}
 @media(max-width:760px){.pz-head{grid-template-columns:minmax(0,1fr)}}
+.pz-c{margin:0 0 12px!important}.pz-c li{margin-bottom:6px}
+.pz-warn h4{margin-top:0}.pz-warn li{margin-bottom:6px}
+.pz-deep{border-top:1px solid var(--line);padding-top:18px}
+.pz-deep h3{margin:0 0 4px;font-size:22px}
+.pz-deep .full{margin-top:16px}
+.pz-deep h4{font-size:18px;margin:0 0 8px}
+#piezas .pz-deep .idea p{margin:0 0 12px}
+#piezas .pz-deep .idea p:last-child{margin-bottom:0}
+
+/* ---------- Las piezas de una lección (enlazan a su ficha) ---------- */
+.pzl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.pzl-c{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.pzl-c:hover,.pzl-c:focus-visible{border-color:var(--cu);box-shadow:0 4px 14px #0000000f;outline:none}
+.pzl-a{--aln:light-dark(#1d2a24,#8fa39a);flex:0 0 76px;aspect-ratio:16/10;background:light-dark(#eaf1ed,#1a2621);border-radius:7px;padding:4px;display:grid;place-items:center}
+.pzl-a svg{width:100%;height:100%;display:block}
+.pzl-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pzl-t b{font-size:15px;line-height:1.25}
+.pzl-t small{font-size:13px;color:var(--mut);line-height:1.3}
+.pzl-n{margin-top:12px!important}

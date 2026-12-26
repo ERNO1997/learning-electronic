@@ -1,6 +1,6 @@
 /* Barra lateral, buscador y "Mis proyectos".
    El script de index.html guarda sus datos dentro de un bloque { }, así que no son globales:
-   al terminar llama a window.labReady({esc, codeBlock, goTo, L, MODS, KIT}) y desde aquí se usan. */
+   al terminar llama a window.labReady({esc, codeBlock, goTo, L, MODS, KIT, SCH, ampBars}) y desde aquí se usan. */
 (function(){
 const P = () => window.PROYECTOS || [];
 const SK = () => window.SKETCHES || {};
@@ -172,7 +172,7 @@ function buildPieces(){
   kit.closest('section').after(sec);
 }
 function pieceBody(p){
-  const { esc, codeBlock, L } = api, k = kitRow(p);
+  const { esc, codeBlock, L, SCH = {} } = api, k = kitRow(p);
   const lessons = String(k[2]).split(/,\s*/).filter(Boolean).map(Number);
   const prjs = p.pr ? P().filter(x => x.comps.some(c => p.pr.test(c.n))) : [];
   const les = n => L.find(l => l.n == n) || { t: '' };
@@ -189,7 +189,11 @@ function pieceBody(p){
   if (p.how) h += `<div class="full"><h4>Cómo funciona</h4>${p.how.map(x => `<p>${x}</p>`).join('')}</div>`;
   if (p.pins) h += `<div><h4>Sus patas</h4><div class="scroll"><table class="pz-p"><tbody>${p.pins.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>`;
   if (p.tips) h += `<div class="prj-notes${p.pins ? '' : ' full'}"><h4>Ojo con esto</h4><ul>${p.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
-  if (wires) h += `<div class="full"><h4>Cómo se conecta</h4>${wires}</div>`;
+  const schs = [].concat(p.sch || []).filter(s => SCH[s]).map(s => `<div class="sch">${SCH[s]}</div>`).join('');
+  if (wires || schs || p.conn) h += `<div class="full"><h4>Cómo se conecta</h4>${p.conn ? `<ul class="pz-c">${p.conn.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${schs}${wires}</div>`;
+  if (p.warn) h += `<div class="full warn pz-warn"><h4>⚠ Cuidado</h4><ul>${p.warn.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+  const deep = (window.PIEZAS_FONDO || {})[p.id];
+  if (deep) h += `<div class="full pz-deep"><h3>Por dentro</h3>${deep}</div>`;
   if (codes) h += `<div class="full"><h4>Código de ejemplo</h4>${codes}</div>`;
   if (lessons.length || prjs.length) h += `<div class="full"><h4>Dónde aparece</h4><ul>${lessons.map(n => `<li><a href="#l${n}">Lección ${n}: ${esc(les(n).t)}</a></li>`).join('')}${prjs.map(x => `<li><a href="#pr-${x.id}">Proyecto: ${esc(x.t)}</a></li>`).join('')}</ul></div>`;
   return h + '</div>';
@@ -258,7 +262,7 @@ function buildSearch(){
   L.forEach(l => idx.push({ k: 'Lección', t: `${l.n}. ${l.t}`, id: 'l' + l.n, txt: strip(JSON.stringify(l).replace(/\\n/g, ' ')) }));
   P().forEach(p => idx.push({ k: 'Proyecto', t: p.t, id: 'pr-' + p.id,
     txt: strip([p.d, p.f, ...p.comps.map(c => c.n), ...p.con.map(c => c[0]), ...p.w.map(w => `${w.e} ${w.p} ${w.n || ''}`), ...(p.notas || []), SK()[p.id] || ''].join(' ')) }));
-  PZ().forEach(p => idx.push({ k: 'Pieza', t: kitRow(p)[0], id: 'k-' + p.id, txt: strip([kitRow(p)[1], ...(p.how || []), ...(p.tips || []), ...(p.pins || []).flat()].join(' ')) }));
+  PZ().forEach(p => idx.push({ k: 'Pieza', t: kitRow(p)[0], id: 'k-' + p.id, txt: strip([kitRow(p)[1], ...(p.how || []), ...(p.tips || []), ...(p.conn || []), ...(p.warn || []), ...(p.pins || []).flat(), ((window.PIEZAS_FONDO || {})[p.id] || '').replace(/<svg[\s\S]*?<\/svg>/g, ' ')].join(' ')) }));
   CH().forEach(c => idx.push({ k: 'Chuleta', t: c.t, id: c.id, txt: strip(`${c.d} ${c.c}`) }));
   KIT.forEach(k => idx.push({ k: 'Kit', t: k[0], id: 'kit', txt: strip(k.join(' · lecciones ')) }));
   document.querySelectorAll('details.refd[id]:not(#chuleta)').forEach(d => idx.push({ k: 'Referencia', t: d.querySelector('summary h2').textContent, id: d.id, txt: strip(d.textContent) }));

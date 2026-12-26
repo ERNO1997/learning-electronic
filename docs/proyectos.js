@@ -99,8 +99,8 @@ window.PROYECTOS = [
     {e:'D21',c:'leds',p:'LED 1 (lento)',k:'d',r:'220 Ω',v:1},{e:'D19',c:'leds',p:'LED 2 (medio)',k:'d',r:'220 Ω',v:1},{e:'D18',c:'leds',p:'LED 3 (rápido)',k:'d',r:'220 Ω',v:1},{e:'GND',c:'leds',p:'patas cortas',k:'g'}],
  notas:['El 5 V del módulo de alimentación y el VIN del ESP32 nunca se unen: solo el GND.','El modelo L293D se deduce de los pines EN/IN1/IN2: si usas un L298N, las patas tienen otro número pero el código es el mismo.']},
 
-{id:'main', t:'Teclado de control (src/main.cpp)', f:'src/main.cpp', lv:[25,18,14,23], cur:1,
- d:'El proyecto que compila ahora mismo. Cada tecla hace algo: 1 enciende el LED rojo 1 s, 2 el verde 1 s, 3 suena el zumbador 1 s, 4 muestra 8888 en el display y 5 muestra 1111.',
+{id:'cerradura_con_teclado', t:'Cerradura con teclado', f:'sketches/06-entradas/cerradura_con_teclado.cpp', lv:[25,18,14,23],
+ d:'Escribe la clave de 4 cifras (1234) y los números salen en el display. Si es correcta, se enciende el LED verde, pita una vez y el servo abre el pestillo. Si no, el display y el LED rojo parpadean 3 veces con el zumbador. Con # se vuelve a cerrar.',
  con:[['Teclado matricial y barrido','ch-keypad'],['Subclase de Keypad sin pull-up interno','ch-keypad'],['74HC595 y multiplexado','ch-595'],['Servo','ch-servo']],
  comps:[{id:'kp',n:'Teclado 4×4',l:25},{id:'sr',n:'74HC595 + display 4 dígitos',l:18},{id:'leds',n:'LEDs rojo y verde',l:10},{id:'buz',n:'Zumbador activo',l:14},{id:'servo',n:'Servo SG90',l:23}],
  w:[{e:'D35',c:'kp',p:'fila 1',k:'d',n:'10 kΩ a 3V3'},{e:'D34',c:'kp',p:'fila 2',k:'d',n:'10 kΩ a 3V3'},{e:'VP (D36)',c:'kp',p:'fila 3',k:'d',n:'10 kΩ a 3V3'},{e:'VN (D39)',c:'kp',p:'fila 4',k:'d',n:'10 kΩ a 3V3'},
@@ -110,5 +110,5 @@ window.PROYECTOS = [
     {e:'D22',c:'leds',p:'rojo',k:'d',r:'220 Ω',v:1},{e:'D21',c:'leds',p:'verde',k:'d',r:'220 Ω',v:1},
     {e:'D14',c:'buz',p:'+',k:'d'},
     {e:'D13',c:'servo',p:'naranja (señal)',k:'p'},{e:'5 V',c:'servo',p:'rojo',k:'v5',v:1}],
- notas:['Las filas están en D34, D35, D36 y D39, que <b>no tienen pull-up interno</b>. Por eso llevan resistencias de 10 kΩ externas a 3V3, y la clase <code>KeypadSinPullup</code> evita pedir un pull-up que no existe.','El servo se inicializa (<code>attach</code>) pero ninguna tecla lo mueve todavía.','Los dígitos se muestran con un único barrido de 12 ms: se ven un instante y se apagan.']}
+ notas:['Las filas están en D34, D35, D36 y D39, que <b>no tienen pull-up interno</b>. Por eso llevan resistencias de 10 kΩ externas a 3V3, y la clase <code>KeypadNoPullup</code> evita pedir un pull-up que no existe.','El servo va de 160° (cerrada) a 20° (abierta), <b>nunca a 0 ni a 180</b>. Muchos SG90 llegan antes a su tope: si se lo pides, se quedan empujando, tiemblan adelante y atrás y acaban rompiendo los engranajes o el motor. Si el tuyo zumba quieto en alguna de las dos posiciones, acerca un poco más los números al centro (90).','Solo cuentan las cifras. Mientras está abierta, el teclado solo escucha <b>#</b> para cerrar.','La variable se llama <code>isOpen</code> y no <code>open</code>: <code>open</code> ya es una función del sistema (abrir archivos) y el programa no compila.','Los dígitos se muestran con un único barrido de 12 ms: se ven un instante y se apagan.']}
 ];

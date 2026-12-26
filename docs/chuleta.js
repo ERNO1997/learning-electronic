@@ -59,12 +59,12 @@ void loop() {
 }`},
 {id:'ch-keypad', g:'Botones y entradas', t:'Teclado matricial', l:25,
  d:'16 teclas con solo 8 cables: 4 filas y 4 columnas. La librería <code>Keypad</code> activa una columna cada vez y mira qué fila responde (barrido). En tus pines 34–39 no hay pull-up interno, así que una subclase lo cambia por <code>INPUT</code> (el 10 kΩ va por fuera).',
- c:`class KeypadSinPullup : public Keypad {
+ c:`class KeypadNoPullup : public Keypad {
 public:
   using Keypad::Keypad;
-  void pin_mode(byte pin, byte modo) override {
-    if (pin >= 34 && modo == INPUT_PULLUP) modo = INPUT;
-    pinMode(pin, modo);
+  void pin_mode(byte pin, byte mode) override {
+    if (pin >= 34 && mode == INPUT_PULLUP) mode = INPUT;
+    pinMode(pin, mode);
   }
 };
 
@@ -190,7 +190,7 @@ float ax = (d.accelX - baseX) / 16384.0;   // en g`},
 
 /* ---------- Motores ---------- */
 {id:'ch-servo', g:'Motores', t:'Servo con ESP32Servo', l:23,
- d:'Le dices un ángulo (0 a 180) y va solo. En el ESP32 se usa la librería ESP32Servo; el SG90 necesita los pulsos de 500 a 2400 µs para recorrer todo el ángulo.',
+ d:'Le dices un ángulo (0 a 180) y va solo. En el ESP32 se usa la librería ESP32Servo; el SG90 necesita los pulsos de 500 a 2400 µs para recorrer todo el ángulo. Si tiembla o zumba en un extremo, está contra su tope: no le pidas tanto.',
  c:`#include <ESP32Servo.h>
 Servo s;
 

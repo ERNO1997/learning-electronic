@@ -44,8 +44,7 @@ En VS Code puedes elegir el entorno en la barra de estado de PlatformIO.
 | [Servo con el joystick](sketches/05-mover-cosas/servo_con_joystick.cpp) | `servo_con_joystick` | 23, 25 |
 | **6 · Entradas y radio** | | |
 | [Brillo del LED con el joystick](sketches/06-entradas/brillo_led_con_joystick.cpp) | `brillo_led_con_joystick` | 25, 12 |
-| **Ahora** | | |
-| [Teclado de control](src/main.cpp) | `main` | 25, 18, 14, 23 |
+| [Cerradura con teclado](sketches/06-entradas/cerradura_con_teclado.cpp) | `cerradura_con_teclado` | 25, 18, 14, 23 |
 
 Las conexiones de cada uno están en la web, en *Mis proyectos*.
 
@@ -53,7 +52,7 @@ Las conexiones de cada uno están en la web, en *Mis proyectos*.
 
 La idea es que crezca con cada pieza nueva y cada cosa que aprenda. Cada tipo de contenido vive en un solo archivo:
 
-**Una pieza nueva** (comprada aparte o de otro kit): añade un bloque a `docs/piezas.js`. Con `id`, `n` (nombre) y `d` (qué es) ya aparece en *Tu kit* con su página; el resto de campos (cómo funciona, patas, consejos, código) son opcionales y están explicados arriba del archivo. Si quieres que tenga dibujo propio, añádelo en `docs/kit-art.js` con la misma `id`.
+**Una pieza nueva** (comprada aparte o de otro kit): añade un bloque a `docs/piezas.js`. Con `id`, `n` (nombre) y `d` (qué es) ya aparece en *Tu kit* con su página; el resto de campos (cómo funciona, patas, cómo se conecta, avisos, código) son opcionales y están explicados arriba del archivo. Si quieres que tenga dibujo propio, añádelo en `docs/kit-art.js` con la misma `id`.
 
 ```js
 {id:'bme280', kit:false, n:'Sensor BME280', d:'Temperatura, humedad y presión por I2C'},
@@ -78,6 +77,7 @@ docs/               el curso (HTML, CSS y JS sin dependencias)
   app.js            barra lateral, pestañas, buscador, proyectos y piezas
   proyectos.js      datos de cada programa
   piezas.js         fichas de las piezas del kit
+  piezas-fondo.js   "Por dentro": las explicaciones largas de cada pieza, con dibujos
   chuleta.js        chuleta de código
   kit-art.js        dibujos de las piezas
   tools/            embed-sketches.mjs: copia el código de los programas a la web
